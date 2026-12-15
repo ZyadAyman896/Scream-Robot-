@@ -65,11 +65,10 @@ while True:
         # Left / Right check + Yaw angle calculation
         if diff_x > dead_zone:
             horiz = "MOVE RIGHT"
-            # If the servo turns the opposite way on your mount, change '-' to '+'
-            yaw_angle -= diff_x * kp_yaw
+            yaw_angle += diff_x * kp_yaw
         elif diff_x < -dead_zone:
             horiz = "MOVE LEFT"
-            yaw_angle -= diff_x * kp_yaw
+            yaw_angle += diff_x * kp_yaw
         else:
             horiz = "CENTERED X"
 
